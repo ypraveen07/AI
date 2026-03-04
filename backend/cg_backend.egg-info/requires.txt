@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+python-dotenv
+psycopg[binary]
+pgvector
+pypdf
+sentence-transformers
+structlog
+
+[dev]
+ruff
+mypy
+pytest
+httpx

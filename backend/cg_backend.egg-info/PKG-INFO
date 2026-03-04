@@ -1,0 +1,27 @@
+Metadata-Version: 2.4
+Name: cg-backend
+Version: 0.1.0
+Summary: Backend API + agent runtime for the CG project (fully local).
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi
+Requires-Dist: uvicorn[standard]
+Requires-Dist: pydantic-settings
+Requires-Dist: python-dotenv
+Requires-Dist: psycopg[binary]
+Requires-Dist: pgvector
+Requires-Dist: pypdf
+Requires-Dist: sentence-transformers
+Requires-Dist: structlog
+Provides-Extra: dev
+Requires-Dist: ruff; extra == "dev"
+Requires-Dist: mypy; extra == "dev"
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: httpx; extra == "dev"
+
+## CG backend
+
+This directory contains the FastAPI service (API + agent runtime).
+
+For architecture and full project docs, see the repo root `README.md`.
+

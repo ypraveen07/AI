@@ -1,0 +1,55 @@
+[project]
+name = "cg-backend"
+version = "0.1.0"
+description = "Backend API + agent runtime for the CG project (fully local)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "python-multipart",
+  "uvicorn[standard]",
+  "pydantic-settings",
+  "python-dotenv",
+  "psycopg[binary]",
+  "pgvector",
+  "pypdf",
+  "langchain-core",
+  "langchain-community",
+  "langchain-ollama",
+  "langgraph",
+  "sentence-transformers",
+  "structlog",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff",
+  "mypy",
+  "pytest",
+  "httpx",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+check_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[[tool.mypy.overrides]]
+module = "pgvector.*"
+ignore_missing_imports = true
+
